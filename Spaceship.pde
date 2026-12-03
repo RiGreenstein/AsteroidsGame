@@ -78,6 +78,10 @@ class Spaceship extends Floater {
   public int[] getYCorners() {
     return yCorners;
   }
+  
+  public double getDir() {
+    return myPointDirection;
+  }
 
   public void cappedAccelerate(double amount) {
     double radians = myPointDirection * Math.PI / 180.0;
