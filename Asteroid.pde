@@ -1,8 +1,11 @@
 class Asteroid extends Floater {
   protected double radius, rotationSpeed;
+  protected boolean isBig;
 
-  Asteroid(double x, double y) {
-    radius = Math.random()*20+15;
+  Asteroid(double x, double y, boolean big) {
+    radius = big ? Math.random()*(width/40) + height/40 : Math.random()*(width/80)+(height/80);
+    
+    isBig = big;
 
     corners = (int)(Math.random()*10+10);
     xCorners = new int[corners];
@@ -33,25 +36,33 @@ class Asteroid extends Floater {
     myPointDirection = Math.random()*360;
     rotationSpeed = Math.random()*4-2;
   }
-  
+
   public double getCenterX() {
     return myCenterX;
   }
-  
+
   public double getCenterY() {
     return myCenterY;
   }
-  
+
   public int getCorners() {
     return corners;
   }
-  
+
   public int[] getXCorners() {
     return xCorners;
   }
-  
+
   public int[] getYCorners() {
     return yCorners;
+  }
+  
+  public double getRadius() {
+    return radius;
+  }
+  
+  public boolean getBig() {
+    return isBig;
   }
 
   public void show ()  //Draws the floater at the current positis ion
@@ -82,31 +93,28 @@ class Asteroid extends Floater {
     rotate(-1*dRadians);
     translate(-1*(float)myCenterX, -1*(float)myCenterY);
   }
-  
+
   public void move ()   //move the floater in the current direction of travel
-  {      
-    //change the x and y coordinates by myXspeed and myYspeed       
+  {
+    //change the x and y coordinates by myXspeed and myYspeed
     myCenterX += myXspeed;
     myCenterY += myYspeed;
     myPointDirection += rotationSpeed;
 
     //wrap around screen
-    if(myCenterX >width)
-    {     
-      myCenterX = 0;    
-    }    
-    else if (myCenterX<0)
-    {     
-      myCenterX = width;    
-    }    
-    if(myCenterY >height)
-    {    
-      myCenterY = 0;    
-    } 
-    
-    else if (myCenterY < 0)
-    {     
-      myCenterY = height;    
-    }   
+    if (myCenterX >width)
+    {
+      myCenterX = 0;
+    } else if (myCenterX<0)
+    {
+      myCenterX = width;
+    }
+    if (myCenterY >height)
+    {
+      myCenterY = 0;
+    } else if (myCenterY < 0)
+    {
+      myCenterY = height;
+    }
   }
 }
