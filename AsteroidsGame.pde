@@ -4,8 +4,8 @@ import java.util.ArrayList;
 Spaceship bobby;
 Star[] tungtungs = new Star[500];
 
-ArrayList<Asteroid> patapims = new ArrayList<>();
-ArrayList<Bullet> nlechoppas = new ArrayList<>();
+ArrayList<Asteroid> patapims = new ArrayList<Asteroid>();
+ArrayList<Bullet> nlechoppas = new ArrayList<Bullet>();
 
 boolean leftPressed = false;
 boolean rightPressed = false;
