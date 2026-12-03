@@ -4,13 +4,14 @@ import java.util.ArrayList;
 Spaceship bobby;
 Star[] tungtungs = new Star[500];
 
-ArrayList<Asteroid> patapims = new ArrayList<Asteroid>();
+ArrayList<Asteroid> patapims = new ArrayList<>();
+ArrayList<Bullet> nlechoppas = new ArrayList<>();
 
 boolean leftPressed = false;
 boolean rightPressed = false;
 boolean upPressed = false;
 
-int asteroids = 8;
+int asteroids = width*height/1000;
 
 double turnSpeed = 5;
 double deceleration = 0.93;
@@ -24,15 +25,15 @@ float maxStarStretch = 20;
 public void setup() 
 {
   size(800,800);
-  bobby = new Spaceship(color(220), 400, 400, 0, 10);
+  bobby = new Spaceship(color(220), width/2, height/2, 0, 10);
   
   for (int i = 0; i < tungtungs.length; i++) {
-    Star tralalero = new Star((float)(Math.random()*800), (float)(Math.random()*800));
+    Star tralalero = new Star((float)(Math.random()*width), (float)(Math.random()*height));
     tungtungs[i] = tralalero;
   }
   
   for (int i = 0; i < asteroids; i++) {
-    Asteroid ballerinaCappuchina = new Asteroid((Math.random()*800), (Math.random()*800));
+    Asteroid ballerinaCappuchina = new Asteroid((Math.random()*width), (Math.random()*height), true);
     patapims.add(ballerinaCappuchina);
   }
 }
@@ -146,10 +147,42 @@ public void draw()
       );
       
       if (dist <= 45) {
-        patapims.remove(i);
+        // Asteroid collision
+      }
+    }
+  }
+  
+  for (int i = 0; i < nlechoppas.size(); i++) {
+    Bullet n = nlechoppas.get(i);
+    n.move();
+    n.show();
+    
+    for (int v = 0; v < patapims.size(); v++) {
+      Asteroid p = patapims.get(v);
+      
+      double centerX = p.getCenterX();
+      double centerY = p.getCenterY();
+      
+      double bCenterX = n.getCenterX();
+      double bCenterY = n.getCenterY();
+      
+      double radius = p.getRadius();
+      
+      if (Math.abs(centerX-bCenterX)<=radius && Math.abs(centerY-bCenterY)<=radius) {
+        if (p.getBig()) {
+          Asteroid ballerinaCappuchina = new Asteroid(centerX,centerY, false);
+          patapims.add(ballerinaCappuchina);
+          ballerinaCappuchina = new Asteroid(centerX,centerY, false);
+          patapims.add(ballerinaCappuchina);
+        } else if (Math.random() > 0.5) {
+          Asteroid ballerinaCappuchina = new Asteroid((Math.random()*width), (Math.random()*height), true);
+          patapims.add(ballerinaCappuchina);
+        }
         
-        Asteroid frutifroola = new Asteroid((Math.random()*800), (Math.random()*800));
-        patapims.add(frutifroola);
+        patapims.remove(v);
+        nlechoppas.remove(i);
+        
+        break;
       }
     }
   }
@@ -160,8 +193,20 @@ public void draw()
   strokeWeight(1);
   strokeJoin(MITER);
   bobby.show();
+  drawCoolLines();
   popStyle();
   popMatrix();
+}
+
+public void drawCoolLines() {
+  int h = 7;
+  int spacing = 15;
+  
+  strokeWeight(h);
+  stroke(255, 15);
+  for (int i = 0; i < height; i+=spacing) {
+    line(0, i, width, i);
+  }
 }
 
 public void keyPressed() {
@@ -193,6 +238,16 @@ public void keyPressed() {
     upPressed = false;
     
   }
+  
+  if (keyCode == ' ') {
+    Bullet randomvariablenameimoutofuniqueones = new Bullet(bobby);
+    nlechoppas.add(randomvariablenameimoutofuniqueones);
+  }
+}
+
+public void mousePressed() {
+  Bullet randomvariablenameimoutofuniqueones = new Bullet(bobby);
+  nlechoppas.add(randomvariablenameimoutofuniqueones);
 }
 
 public void keyReleased() {
